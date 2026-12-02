@@ -1,0 +1,14 @@
+{
+  "name": "ubicontainer-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Black-box QA automation for UbiContainer web and API",
+  "scripts": {
+    "test": "npm run test:api && npm run test:web",
+    "test:api": "playwright test --config=playwright.api.config.js",
+    "test:web": "playwright test --config=playwright.web.config.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}
