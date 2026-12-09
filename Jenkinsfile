@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    environment {
+        SUPABASE_PUBLISHABLE_KEY = credentials('supabase-publishable-key')
+    }
+
     stages {
         stage('Install QA dependencies') {
             steps {
