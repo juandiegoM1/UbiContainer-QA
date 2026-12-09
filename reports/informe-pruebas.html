@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Informe de pruebas | UbiContainer</title>
+    <style>
+      :root {
+        --ink: #1d2924;
+        --muted: #58665f;
+        --line: #d7dfda;
+        --surface: #ffffff;
+        --canvas: #f3f6f4;
+        --accent: #1d6848;
+        --pass: #17653f;
+        --pass-bg: #e7f4ec;
+        --fail: #9c3434;
+        --fail-bg: #faeaea;
+        --pending: #785913;
+        --pending-bg: #fbf3d9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.55;
+      }
+
+      header,
+      main,
+      footer {
+        width: min(1080px, calc(100% - 36px));
+        margin-inline: auto;
+      }
+
+      header {
+        padding: 44px 0 24px;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 750;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.8rem, 4vw, 2.45rem);
+        line-height: 1.15;
+      }
+
+      .subtitle {
+        max-width: 760px;
+        margin: 12px 0 0;
+        color: var(--muted);
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 22px;
+        margin-top: 20px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      main {
+        padding-bottom: 36px;
+      }
+
+      .summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 8px 0 30px;
+      }
+
+      .summary article {
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+
+      .summary h2 {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 650;
+      }
+
+      .summary strong {
+        display: block;
+        margin-top: 6px;
+        font-size: 1.55rem;
+        line-height: 1.2;
+      }
+
+      section {
+        margin: 26px 0;
+      }
+
+      section > h2 {
+        margin: 0 0 12px;
+        font-size: 1.35rem;
+      }
+
+      .section-intro {
+        margin: -4px 0 14px;
+        color: var(--muted);
+      }
+
+      .panel {
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+
+      .panel + .panel {
+        margin-top: 12px;
+      }
+
+      .panel h3 {
+        margin: 0 0 8px;
+        font-size: 1.05rem;
+      }
+
+      .panel p {
+        margin: 8px 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--surface);
+      }
+
+      th,
+      td {
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .status {
+        display: inline-block;
+        padding: 2px 9px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .pass {
+        background: var(--pass-bg);
+        color: var(--pass);
+      }
+
+      .fail {
+        background: var(--fail-bg);
+        color: var(--fail);
+      }
+
+      .pending {
+        background: var(--pending-bg);
+        color: var(--pending);
+      }
+
+      .note {
+        padding: 14px 16px;
+        border-left: 4px solid var(--accent);
+        background: #eaf1ed;
+      }
+
+      .note.warning {
+        border-left-color: var(--pending);
+        background: var(--pending-bg);
+      }
+
+      ul {
+        margin: 8px 0 0;
+        padding-left: 21px;
+      }
+
+      footer {
+        padding: 0 0 28px;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      @media (max-width: 680px) {
+        .summary {
+          grid-template-columns: 1fr;
+        }
+
+        .table-wrap {
+          overflow-x: auto;
+        }
+
+        table {
+          min-width: 620px;
+        }
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+
+        header,
+        main,
+        footer {
+          width: 100%;
+        }
+
+        .panel,
+        .summary article {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">Calidad de software · UbiContainer</p>
+      <h1>Informe de pruebas</h1>
+      <p class="subtitle">
+        Resumen de las ejecuciones de caja blanca, gris y negra de la aplicación
+        móvil, el dashboard y la API de Supabase.
+      </p>
+      <div class="meta">
+        <span><strong>Fecha:</strong> 9 de diciembre de 2026</span>
+        <span><strong>Entorno:</strong> simulador iOS, dashboard local y Supabase</span>
+        <span><strong>Alcance:</strong> pruebas manuales y automatizadas</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="summary" aria-label="Resumen de resultados">
+        <article>
+          <h2>Caja blanca</h2>
+          <strong>25 aprobadas · 2 fallidas</strong>
+        </article>
+        <article>
+          <h2>Caja gris</h2>
+          <strong>1 aprobada</strong>
+        </article>
+        <article>
+          <h2>Caja negra</h2>
+          <strong>8 aprobadas</strong>
+        </article>
+      </div>
+
+      <section>
+        <h2>1. Pruebas de caja blanca</h2>
+        <p class="section-intro">
+          Pruebas que conocen las unidades y estructuras internas del código.
+        </p>
+        <div class="panel">
+          <h3>Dashboard · Vitest</h3>
+          <p><span class="status pass">20 aprobadas</span> en 3 archivos de pruebas.</p>
+          <ul>
+            <li><code>containerCapacity.test.ts</code>: 8 pruebas.</li>
+            <li><code>dumpReportHeatmap.test.ts</code>: 5 pruebas.</li>
+            <li><code>containerSearch.test.ts</code>: 7 pruebas.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Aplicación móvil · Flutter Test</h3>
+          <p>
+            <span class="status pass">5 aprobadas</span>
+            <span class="status fail">2 fallidas</span>
+          </p>
+          <ul>
+            <li>
+              Aprobadas: estados de reportes, persistencia local del estado,
+              validación de campos obligatorios y transición de la pantalla
+              inicial.
+            </li>
+            <li>
+              <code>models_test.dart</code> no compila: usa propiedades de
+              <code>Contenedor</code> que no existen y referencia
+              <code>Config</code> sin importar.
+            </li>
+            <li>
+              <code>widget_test.dart</code> falla porque aún espera el contador
+              de la plantilla Flutter, que la aplicación ya no muestra.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>2. Pruebas de caja gris</h2>
+        <p class="section-intro">
+          Verifican el contrato externo de Supabase usando conocimiento limitado
+          del esquema de la aplicación; solo consultan datos.
+        </p>
+        <div class="panel">
+          <h3>Supabase REST · Playwright</h3>
+          <p><span class="status pass">1 aprobada</span> · solo lectura.</p>
+          <p>
+            Se consultó <code>contenedores</code> y se verificó la respuesta,
+            los campos esperados y los rangos válidos de latitud y longitud.
+            No se insertaron ni actualizaron registros.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>3. Pruebas de caja negra</h2>
+        <p class="section-intro">
+          Comprueban el comportamiento visible sin depender de la implementación
+          interna.
+        </p>
+        <div class="panel">
+          <h3>Ejecución manual · aplicación y dashboard</h3>
+          <p>
+            <span class="status pass">BB-01 a BB-07 aprobadas</span>
+            · confirmadas por el usuario el 9 de diciembre de 2026.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Caso</th>
+                  <th>Comportamiento comprobado</th>
+                  <th>Resultado más reciente</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>BB-01</td>
+                  <td>Acceso ciudadano y administrativo.</td>
+                  <td><span class="status pass">Aprobada</span></td>
+                </tr>
+                <tr>
+                  <td>BB-02</td>
+                  <td>Se impide enviar un reporte sin fotografía.</td>
+                  <td><span class="status pass">Aprobada</span></td>
+                </tr>
+                <tr>
+                  <td>BB-03</td>
+                  <td>Se impide enviar un reporte sin ubicación.</td>
+                  <td><span class="status pass">Aprobada</span></td>
+                </tr>
+                <tr>
+                  <td>BB-04</td>
+                  <td>El reporte nuevo aparece en la app y el dashboard.</td>
+                  <td><span class="status pass">Aprobada</span></td>
+                </tr>
+                <tr>
+                  <td>BB-05</td>
+                  <td>La respuesta administrativa llega al ciudadano.</td>
+                  <td><span class="status pass">Aprobada</span></td>
+                </tr>
+                <tr>
+                  <td>BB-06</td>
+                  <td>El mensaje ciudadano, el orden y el historial persisten.</td>
+                  <td><span class="status pass">Aprobada</span></td>
+                </tr>
+                <tr>
+                  <td>BB-07</td>
+                  <td>El estado En Proceso persiste en ambas interfaces.</td>
+                  <td><span class="status pass">Aprobada</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Dashboard · Playwright</h3>
+          <p>
+            <span class="status pass">1 aprobada</span> · la pantalla de inicio
+            de sesión carga y valida el correo obligatorio.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Estado de Jenkins</h2>
+        <div class="panel">
+          <p>
+            Jenkins está instalado y responde localmente. La pipeline de
+            <code>UbiContainer-QA</code> ejecuta las pruebas API y web; aún
+            requiere configurar las URLs y la credencial publicable de
+            Supabase antes de correr desde Jenkins.
+          </p>
+          <p class="note warning">
+            BB-05, BB-06 y BB-07 fueron comprobadas manualmente. No se incluyen
+            como pruebas automatizadas porque envían mensajes o cambian estados.
+            Las dos fallas de caja blanca indicadas arriba siguen pendientes.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Notas y límites</h2>
+        <div class="panel">
+          <ul>
+            <li>
+              Los resultados BB-05 a BB-07 se registran según la confirmación
+              del usuario; no se proporcionó el ID del reporte ni capturas de
+              evidencia.
+            </li>
+            <li>
+              La primera ejecución manual tuvo fallas en BB-05 y BB-07; las
+              reejecuciones locales posteriores se confirmaron aprobadas.
+            </li>
+            <li>
+              Las pruebas automatizadas de caja blanca se ejecutaron fuera de
+              la pipeline actual de Jenkins.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      UbiContainer QA · Informe estático generado el 9 de diciembre de 2026.
+    </footer>
+  </body>
+</html>
