@@ -313,6 +313,59 @@
       </section>
 
       <section>
+        <h2>Detalle de las pruebas fallidas</h2>
+        <p class="section-intro">
+          Estos resultados corresponden a problemas en la suite de pruebas.
+          Por sí solos no demuestran un fallo en la aplicación ejecutándose.
+        </p>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Archivo / prueba</th>
+                  <th>Diagnóstico observado</th>
+                  <th>Impacto</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>test/models_test.dart</code></td>
+                  <td>
+                    No compila. El constructor de <code>Contenedor</code> no
+                    acepta el parámetro nombrado <code>estado</code> (líneas
+                    28 y 46); la clase no expone los getters
+                    <code>estado</code> ni <code>nivelLlenado</code> que espera
+                    el test; además, <code>Config</code> no está definido en
+                    este archivo (líneas 396–401).
+                  </td>
+                  <td>
+                    Ninguna prueba de este archivo llega a ejecutarse. Hay que
+                    actualizar el test para que corresponda al modelo actual.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>test/widget_test.dart</code><br>
+                    Counter increments smoke test
+                  </td>
+                  <td>
+                    En la línea 19 esperaba encontrar el texto
+                    <code>0</code> al iniciar <code>MyApp</code>, pero no
+                    encontró ningún widget con ese texto.
+                  </td>
+                  <td>
+                    Es la prueba de contador de la plantilla Flutter y no
+                    corresponde a la interfaz actual de UbiContainer.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section>
         <h2>2. Pruebas de caja gris</h2>
         <p class="section-intro">
           Verifican el contrato externo de Supabase usando conocimiento limitado
