@@ -65,7 +65,9 @@ manually executed outcomes and the white-/gray-box summary remain in
 `reports/informe-pruebas.html`.
 
 The Jenkins agent needs Node.js 22+ and the system libraries required by
-Playwright Chromium.
+Playwright Chromium. On this local Mac, the pipeline prepends
+`$HOME/.nodejs/bin` to `PATH`, where Node.js and npm are installed. Adjust this
+path if the Jenkins agent uses a different Node.js installation.
 
 ## Adding tests
 

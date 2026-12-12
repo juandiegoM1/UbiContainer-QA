@@ -8,14 +8,20 @@ pipeline {
     stages {
         stage('Install QA dependencies') {
             steps {
-                sh 'npm ci'
-                sh 'npx playwright install chromium'
+                sh '''
+                    export PATH="$HOME/.nodejs/bin:$PATH"
+                    npm ci
+                    npx playwright install chromium
+                '''
             }
         }
 
         stage('Automated Cucumber scenarios') {
             steps {
-                sh 'npm run test:cucumber'
+                sh '''
+                    export PATH="$HOME/.nodejs/bin:$PATH"
+                    npm run test:cucumber
+                '''
             }
         }
     }
