@@ -556,13 +556,13 @@
             <code>@manual</code>; no se ejecutan en el pipeline. Los 16
             escenarios automatizados (13 FastAPI, dos Supabase y uno web)
             generan el reporte Cucumber. Playwright controla Chromium en el
-            escenario web.
+            escenario web. Appium/XCUITest ejecuta aparte un smoke de la
+            pantalla de acceso en iOS Simulator y publica su propia captura.
           </p>
           <p>
-            Las capturas del teléfono deben adjuntarse manualmente cuando se
-            ejecute cada caso. No hay capturas de pantalla móvil guardadas en el
-            repositorio; la foto de prueba del reporte no equivale a una captura
-            de la interfaz.
+            Los demás casos móviles siguen siendo manuales y requieren que el
+            tester adjunte sus capturas. El smoke de Appium no marca esos casos
+            como aprobados.
           </p>
         </div>
       </section>
@@ -571,11 +571,13 @@
         <h2>Estado de Jenkins</h2>
         <div class="panel">
           <p>
-            El Jenkinsfile del repositorio QA ejecuta los 16 escenarios
-            automatizados y archiva los reportes. En esta actualización, los 13
-            escenarios FastAPI pasaron localmente (44 pasos). Falta ejecutar la
-            suite completa y confirmar un build desde Jenkins con sus variables
-            de entorno configuradas.
+            El Jenkinsfile del repositorio QA está configurado para ejecutar
+            los 16 escenarios Cucumber y un smoke Appium en el simulador iOS, y
+            publicar ambos reportes. En esta actualización, los 13 escenarios
+            FastAPI pasaron localmente (44 pasos). El checkout público actual
+            de la app falla al compilar antes de iniciar Appium, por lo que la
+            captura móvil aún no se ha validado; también falta ejecutar la
+            suite completa en Jenkins con sus variables de entorno configuradas.
           </p>
           <p class="note warning">
             BB-05, BB-06 y BB-07 fueron comprobadas manualmente. No se incluyen

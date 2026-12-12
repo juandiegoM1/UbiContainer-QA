@@ -16,6 +16,48 @@ pipeline {
             }
         }
 
+        stage('Checkout mobile app source') {
+            steps {
+                dir('mobile-app') {
+                    git branch: (env.MOBILE_APP_BRANCH ?: 'main'),
+                        url: 'https://github.com/juandiegoM1/UbiContainer-.git'
+                }
+            }
+        }
+
+        stage('iOS simulator smoke test') {
+            steps {
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                    sh '''
+                        export PATH="$HOME/.nodejs/bin:$PATH"
+                        FLUTTER_HOME="${FLUTTER_HOME:-$HOME/flutter}"
+                        export PATH="$FLUTTER_HOME/bin:$PATH"
+
+                        if ! command -v flutter >/dev/null 2>&1; then
+                            echo "Flutter no encontrado. Configure FLUTTER_HOME en Jenkins." >&2
+                            exit 1
+                        fi
+
+                        flutter --version
+                        if ! npx appium driver list --installed | grep -qi xcuitest; then
+                            echo "El driver Appium XCUITest no está instalado por npm ci." >&2
+                            exit 1
+                        fi
+
+                        cd mobile-app
+                        flutter pub get
+                        cd ..
+                        node scripts/prepare-ios-simulator-build.js
+                        cd mobile-app
+                        flutter build ios --simulator --debug --no-codesign
+                        cd ..
+
+                        npm run test:mobile:ios
+                    '''
+                }
+            }
+        }
+
         stage('Automated Cucumber scenarios') {
             steps {
                 sh '''
@@ -36,6 +78,14 @@ pipeline {
                 reportDir: 'test-results/cucumber-html',
                 reportFiles: 'index.html',
                 reportName: 'Reporte Cucumber'
+            ])
+            publishHTML(target: [
+                allowMissing: true,
+                alwaysLinkToLastBuild: true,
+                keepAll: true,
+                reportDir: 'test-results/mobile-ios',
+                reportFiles: 'index.html',
+                reportName: 'Prueba móvil iOS'
             ])
             publishHTML(target: [
                 allowMissing: true,
