@@ -113,8 +113,9 @@ app repository into `mobile-app` on branch `qa/ios-appium-build-fix` by default
 builds it for the simulator, and runs the iOS login smoke check. Set
 `FLUTTER_HOME` if Flutter is not at `$HOME/flutter`;
 `IOS_SIMULATOR_DEVICE` defaults to `iPhone 18 Pro` and can be overridden with a
-device name from `xcrun simctl list devices available`. On this local Mac, the
-pipeline prepends `$HOME/.nodejs/bin` to `PATH`. Install the Jenkins HTML
+device name from `xcrun simctl list devices available`. On this Apple Silicon Mac,
+the iOS stage prepends `/opt/homebrew/bin` and `$HOME/.nodejs/bin` to `PATH`.
+Install the Jenkins HTML
 Publisher plugin to expose the Cucumber, mobile screenshot, and consolidated
 HTML reports as links on each build; `test-results/**/*` is archived too.
 The iOS build adjusts the pod deployment target only in Jenkins' disposable

@@ -32,7 +32,7 @@ pipeline {
             steps {
                 catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                     sh '''
-                        export PATH="$HOME/.nodejs/bin:$PATH"
+                        export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$HOME/.nodejs/bin:$PATH"
                         FLUTTER_HOME="${FLUTTER_HOME:-$HOME/flutter}"
                         export PATH="$FLUTTER_HOME/bin:$PATH"
 
@@ -40,8 +40,13 @@ pipeline {
                             echo "Flutter no encontrado. Configure FLUTTER_HOME en Jenkins." >&2
                             exit 1
                         fi
+                        if ! command -v pod >/dev/null 2>&1; then
+                            echo "CocoaPods no encontrado. Verifique la instalación y PATH de Homebrew en Jenkins." >&2
+                            exit 1
+                        fi
 
                         flutter --version
+                        pod --version
                         if ! npx appium driver list --installed | grep -qi xcuitest; then
                             echo "El driver Appium XCUITest no está instalado por npm ci." >&2
                             exit 1
