@@ -49,7 +49,7 @@
 
       .summary {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 12px;
         margin: 8px 0 30px;
       }
@@ -85,6 +85,9 @@
         padding: 13px 15px;
       }
       footer { padding: 0 0 24px; color: var(--muted); font-size: .86rem; }
+      @media (max-width: 900px) {
+        .summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
       @media (max-width: 720px) {
         .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
@@ -99,17 +102,19 @@
       <h1>Catálogo de pruebas del dashboard</h1>
       <p class="subtitle">
         Casos clasificados por caja negra, gris y blanca para el dashboard y sus
-        contratos de API. Este catálogo define alcance; no sustituye el reporte
-        de resultados generado por cada ejecución Cucumber.
+        contratos de API: 52 casos en el catálogo, de los cuales 32 se ejecutan
+        actualmente en Cucumber. Este catálogo define alcance; no sustituye el
+        reporte de resultados de cada ejecución.
       </p>
     </header>
 
     <main>
       <div class="summary" aria-label="Resumen de casos">
+        <article><h2>Total del catálogo</h2><strong>52</strong></article>
         <article><h2>Automatizados en Cucumber</h2><strong>32</strong></article>
         <article><h2>Caja negra · automatizados</h2><strong>16</strong></article>
         <article><h2>Caja gris · automatizados</h2><strong>16</strong></article>
-        <article><h2>Casos no incluidos en Cucumber</h2><strong>20</strong></article>
+        <article><h2>Manual/documentados fuera de Cucumber</h2><strong>20</strong></article>
       </div>
 
       <section>
@@ -123,6 +128,11 @@
             contraseña, la recuperación y el redireccionamiento de seis rutas
             administrativas cuando no hay sesión.
           </p>
+          <p>
+            Son 10 escenarios de acceso/recuperación y 6 comprobaciones de
+            rutas protegidas: dashboard, contenedores, mapa, reportes, alertas
+            y configuración.
+          </p>
           <p>Fuente: <code>features/black/dashboard-login.feature</code>.</p>
         </div>
         <div class="panel">
@@ -131,6 +141,10 @@
             Inicio de sesión, resumen, búsqueda y filtros de contenedores, mapa,
             filtros de reportes, actualización de estado, conversación,
             alertas y preferencias.
+          </p>
+          <p>
+            Incluye los casos BBD-01 a BBD-10. BBD-07 y BBD-08 cambian datos y
+            requieren cuentas y registros de prueba en un entorno QA aislado.
           </p>
           <p>Fuente: <code>features/manual/dashboard-admin.feature</code>.</p>
         </div>
@@ -141,10 +155,13 @@
         <div class="panel">
           <h3><span class="tag automated">16 automatizados</span> Contratos FastAPI y Supabase</h3>
           <ul>
-            <li>13 escenarios FastAPI: disponibilidad, JSON, contenedores, límites geográficos, tipos, autorización y validación de registro.</li>
-            <li>3 escenarios Supabase: estructura y coordenadas de contenedores, tipos reconocidos por el dashboard y restricción de lectura anónima de mensajes.</li>
+            <li><strong>13 FastAPI:</strong> disponibilidad y formato JSON; estructura, coordenadas y tipos de contenedores; rechazo de solicitudes protegidas sin credenciales o con token inválido; validación de correo, contraseña y celular durante el registro.</li>
+            <li><strong>3 Supabase:</strong> estructura y coordenadas de contenedores, tipos reconocidos por el dashboard y restricción de lectura anónima de mensajes.</li>
           </ul>
-          <p>Las pruebas no crean cuentas ni cambian registros.</p>
+          <p>
+            Las pruebas consultan datos y verifican rechazos; no crean cuentas
+            ni modifican registros.
+          </p>
         </div>
       </section>
 
@@ -157,6 +174,12 @@
             alertas, búsqueda, permisos/sesión y reversión de actualizaciones
             optimistas.
           </p>
+          <ul>
+            <li><strong>WB-01 a WB-05:</strong> normalización de capacidad, umbral de alertas, contenedores fuera de servicio, orden de alertas y detección de alertas nuevas.</li>
+            <li><strong>WB-06 a WB-07:</strong> normalización y coincidencias de búsqueda por ID, nombre y tipo.</li>
+            <li><strong>WB-08 a WB-09:</strong> validación de sesión y permisos de navegación por rol.</li>
+            <li><strong>WB-10:</strong> reversión de una actualización optimista si falla la operación remota.</li>
+          </ul>
           <p>
             Estos casos requieren el código fuente y Vitest en
             <code>web_dashboard</code>. No se ejecutan en el pipeline QA
@@ -177,9 +200,10 @@
             el JSON y las evidencias bajo <code>test-results/</code>.
           </p>
           <p class="note">
-            Los casos manuales y de caja blanca se muestran como alcance
-            documentado, no como resultados de ejecución. Las pruebas móviles
-            heredadas permanecen fuera del pipeline actual.
+            Los 10 casos manuales de caja negra y los 10 casos documentados de
+            caja blanca suman 20 casos fuera de Cucumber; no deben interpretarse
+            como aprobados. Las pruebas móviles heredadas también permanecen
+            fuera del pipeline actual y no están incluidas en el total de 52.
           </p>
         </div>
       </section>
