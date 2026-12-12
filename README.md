@@ -68,6 +68,9 @@ The Jenkins agent needs Node.js 22+ and the system libraries required by
 Playwright Chromium. On this local Mac, the pipeline prepends
 `$HOME/.nodejs/bin` to `PATH`, where Node.js and npm are installed. Adjust this
 path if the Jenkins agent uses a different Node.js installation.
+Install the Jenkins HTML Publisher plugin to expose the Cucumber and
+consolidated HTML reports as links on each build; the pipeline also archives
+the files for download.
 
 ## Adding tests
 

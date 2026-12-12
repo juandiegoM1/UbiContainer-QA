@@ -29,6 +29,22 @@ pipeline {
     post {
         always {
             archiveArtifacts allowEmptyArchive: true, artifacts: 'test-results/**/*,reports/informe-pruebas.html'
+            publishHTML(target: [
+                allowMissing: true,
+                alwaysLinkToLastBuild: true,
+                keepAll: true,
+                reportDir: 'test-results/cucumber-html',
+                reportFiles: 'index.html',
+                reportName: 'Reporte Cucumber'
+            ])
+            publishHTML(target: [
+                allowMissing: true,
+                alwaysLinkToLastBuild: true,
+                keepAll: true,
+                reportDir: 'reports',
+                reportFiles: 'informe-pruebas.html',
+                reportName: 'Informe QA consolidado'
+            ])
         }
     }
 }

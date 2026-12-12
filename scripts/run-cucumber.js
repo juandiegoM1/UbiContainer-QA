@@ -48,12 +48,11 @@ async function main() {
         },
       },
       customData: {
-        title: "Ejecución",
-        data: [
-          { label: "Entorno web", value: process.env.WEB_BASE_URL || "no configurado" },
-          { label: "API Supabase", value: process.env.API_BASE_URL || "no configurado" },
-          { label: "Casos manuales", value: "No ejecutados por este pipeline" },
-        ],
+        projectName: "UbiContainer",
+        testCycle: "Smoke Cucumber",
+        environment: process.env.JENKINS_URL ? "Jenkins local" : "Ejecución local",
+        ciPipeline: process.env.JOB_NAME || "UbiContainer-QA",
+        buildNumber: process.env.BUILD_NUMBER || "Local",
       },
     });
   }
