@@ -3,6 +3,9 @@ pipeline {
 
     environment {
         SUPABASE_PUBLISHABLE_KEY = credentials('supabase-publishable-key')
+        WEB_BASE_URL = 'http://127.0.0.1:3001'
+        API_BASE_URL = 'https://vszkvglofdnpwwrwhbod.supabase.co'
+        BACKEND_BASE_URL = 'http://127.0.0.1:8000'
     }
 
     stages {

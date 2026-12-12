@@ -94,9 +94,9 @@ records: protected writes are attempted without credentials and must return
 ## Jenkins
 
 Create a macOS Pipeline job pointing at this repository and select `Jenkinsfile`.
-Set `WEB_BASE_URL`, `API_BASE_URL`, and `BACKEND_BASE_URL` as job/environment
-variables. For local Jenkins, use `http://127.0.0.1:8000` for
-`BACKEND_BASE_URL`. Add the
+The pipeline uses local defaults for `WEB_BASE_URL`, `API_BASE_URL`, and
+`BACKEND_BASE_URL`; update those values in `Jenkinsfile` when using a different
+QA environment. Add the
 Supabase publishable key as a Jenkins Secret Text credential with ID
 `supabase-publishable-key`; the pipeline injects it only while running.
 Never use a `service_role` key or commit credentials to this repository. The
@@ -106,9 +106,10 @@ manually executed outcomes and the white-/gray-box summary remain in
 `reports/informe-pruebas.html`.
 
 The Jenkins agent also needs Node.js 24.15+, Flutter, Xcode, CocoaPods, and the
-iOS Simulator runtime. The pipeline checks out the app repository into
-`mobile-app` (branch `qa/ios-appium-build-fix` by default; override with
-`MOBILE_APP_BRANCH`),
+iOS Simulator runtime. Keep the local web dashboard and backend running on
+ports 3001 and 8000, respectively, before building. The pipeline checks out the
+app repository into `mobile-app` on branch `qa/ios-appium-build-fix` by default
+(override with `MOBILE_APP_BRANCH`),
 builds it for the simulator, and runs the iOS login smoke check. Set
 `FLUTTER_HOME` if Flutter is not at `$HOME/flutter`;
 `IOS_SIMULATOR_DEVICE` defaults to `iPhone 18 Pro` and can be overridden with a
