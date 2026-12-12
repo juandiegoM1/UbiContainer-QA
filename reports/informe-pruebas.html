@@ -251,7 +251,7 @@
         móvil, el dashboard y la API de Supabase.
       </p>
       <div class="meta">
-        <span><strong>Fecha:</strong> 9 de diciembre de 2026</span>
+        <span><strong>Fecha del informe:</strong> 11 de diciembre de 2026</span>
         <span><strong>Entorno:</strong> simulador iOS, dashboard local y Supabase</span>
         <span><strong>Alcance:</strong> pruebas manuales y automatizadas</span>
       </div>
@@ -373,7 +373,8 @@
         </p>
         <div class="panel">
           <h3>Supabase REST · Playwright</h3>
-          <p><span class="status pass">1 aprobada</span> · solo lectura.</p>
+          <p>          <span class="status pass">1 aprobada</span> · reejecutada con Cucumber
+          el 11/12/2026; solo lectura.</p>
           <p>
             Se consultó <code>contenedores</code> y se verificó la respuesta,
             los campos esperados y los rangos válidos de latitud y longitud.
@@ -446,8 +447,111 @@
         <div class="panel">
           <h3>Dashboard · Playwright</h3>
           <p>
-            <span class="status pass">1 aprobada</span> · la pantalla de inicio
-            de sesión carga y valida el correo obligatorio.
+            <span class="status pass">1 aprobada</span> · reejecutada con Cucumber
+            el 11/12/2026; la pantalla carga y valida el correo obligatorio.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Cobertura existente y escenarios pendientes</h2>
+        <p class="section-intro">
+          Los casos pendientes son propuestas de cobertura; todavía no se
+          ejecutaron ni forman parte del total aprobado.
+        </p>
+        <div class="panel">
+          <h3>Caja blanca · unidad e integración interna</h3>
+          <p>
+            Los tests actuales cubren búsqueda y capacidad de contenedores,
+            agrupación de reportes, validación de campos y persistencia local
+            del estado. Hace falta corregir los tests incompatibles de
+            <code>models_test.dart</code> y sustituir el smoke test de contador
+            de <code>widget_test.dart</code>.
+          </p>
+          <ul>
+            <li>
+              Proponer pruebas de serialización/deserialización para los modelos
+              actuales de reporte y contenedor.
+            </li>
+            <li>
+              Añadir pruebas aisladas de autenticación: registro, inicio de
+              sesión y tratamiento de errores, con Supabase simulado.
+            </li>
+            <li>
+              Cubrir errores de sincronización remota y conservar el estado
+              local cuando la API no está disponible.
+            </li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Caja gris · contratos, permisos y datos</h3>
+          <p>
+            Solo hay un escenario automatizado: lectura de la lista de
+            contenedores y validación de coordenadas. No basta para cubrir el
+            contrato de datos de reportes.
+          </p>
+          <ul>
+            <li>
+              En un entorno QA, comprobar respuestas de lectura de reportes y
+              mensajes, campos obligatorios y valores de estado permitidos.
+            </li>
+            <li>
+              Validar acceso permitido/denegado según rol y políticas RLS con
+              cuentas de prueba autorizadas.
+            </li>
+            <li>
+              Comprobar respuestas para solicitudes sin autenticación y datos
+              inexistentes, según el contrato esperado.
+            </li>
+          </ul>
+          <p class="note warning">
+            Estos escenarios requieren acordar primero el resultado esperado y
+            usar un proyecto QA; no deben probarse con operaciones de escritura
+            en el proyecto productivo.
+          </p>
+        </div>
+        <div class="panel">
+          <h3>Caja negra · flujos visibles</h3>
+          <p>
+            BB-01–BB-07 cubren acceso, validaciones de foto/ubicación, creación,
+            mensajería y estado. El pipeline Cucumber ejecuta actualmente un
+            smoke del formulario web; los casos móviles permanecen manuales.
+          </p>
+          <ul>
+            <li>
+              Prioridad alta: registro de ciudadano nuevo y posterior inicio de
+              sesión. El intento anterior terminó en
+              <code>invalid_credentials</code> y no se validó su causa.
+            </li>
+            <li>
+              Añadir recuperación/cierre de sesión si forman parte del alcance
+              funcional aprobado.
+            </li>
+            <li>
+              Probar errores de carga de foto, pérdida de conexión y doble
+              toque en Enviar, solo en QA y con criterios de resultado definidos.
+            </li>
+            <li>
+              Verificar otros cambios de estado y su reflejo en la app si el
+              producto permite estados adicionales a En Proceso.
+            </li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Qué genera Cucumber</h3>
+          <p>
+            Los casos Gherkin BB-01–BB-07 están en
+            <code>features/manual/mobile-report-lifecycle.feature</code> y llevan
+            la etiqueta <code>@manual</code>. No se ejecutan en el pipeline. Los
+            dos escenarios automatizados de API/web generan el reporte Cucumber;
+            Playwright es la herramienta que controla Chromium en el escenario
+            web, no una IA.
+          </p>
+          <p>
+            Las capturas del teléfono deben adjuntarse manualmente cuando se
+            ejecute cada caso. No hay capturas de pantalla móvil guardadas en el
+            repositorio; la foto de prueba del reporte no equivale a una captura
+            de la interfaz.
           </p>
         </div>
       </section>
@@ -456,10 +560,12 @@
         <h2>Estado de Jenkins</h2>
         <div class="panel">
           <p>
-            Jenkins está instalado y responde localmente. La pipeline de
-            <code>UbiContainer-QA</code> ejecuta las pruebas API y web; aún
-            requiere configurar las URLs y la credencial publicable de
-            Supabase antes de correr desde Jenkins.
+            Jenkins está instalado localmente. El Jenkinsfile ya define la
+            ejecución de los escenarios Cucumber automatizados de API y web y
+            el archivado de reportes. La ejecución local de validación pasó 2
+            escenarios y 11 pasos el 11/12/2026; falta confirmar un build
+            ejecutado desde la interfaz de Jenkins con sus variables de
+            entorno configuradas.
           </p>
           <p class="note warning">
             BB-05, BB-06 y BB-07 fueron comprobadas manualmente. No se incluyen

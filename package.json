@@ -4,11 +4,15 @@
   "private": true,
   "description": "Black-box QA automation for UbiContainer web and API",
   "scripts": {
-    "test": "npm run test:api && npm run test:web",
+    "test": "npm run test:cucumber",
+    "test:cucumber": "node scripts/run-cucumber.js",
     "test:api": "playwright test --config=playwright.api.config.js",
     "test:web": "playwright test --config=playwright.web.config.js"
   },
   "devDependencies": {
-    "@playwright/test": "^1.55.0"
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.66.0",
+    "multiple-cucumber-html-reporter": "^4.7.1",
+    "playwright": "^1.66.0"
   }
 }

@@ -13,23 +13,16 @@ pipeline {
             }
         }
 
-        stage('Black-box API tests') {
+        stage('Automated Cucumber scenarios') {
             steps {
-                sh 'npm run test:api'
-            }
-        }
-
-        stage('Black-box web tests') {
-            steps {
-                sh 'npm run test:web'
+                sh 'npm run test:cucumber'
             }
         }
     }
 
     post {
         always {
-            junit allowEmptyResults: true, testResults: 'test-results/junit/*.xml'
-            archiveArtifacts allowEmptyArchive: true, artifacts: 'test-results/**/*'
+            archiveArtifacts allowEmptyArchive: true, artifacts: 'test-results/**/*,reports/informe-pruebas.html'
         }
     }
 }
