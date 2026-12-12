@@ -4,14 +4,13 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
 const jsonDir = path.join(root, "test-results", "cucumber");
-const reportPath = path.join(root, "test-results", "cucumber-html");
+const legacyHtmlReportPath = path.join(root, "test-results", "cucumber-html");
 const jsonFile = path.join(jsonDir, "cucumber-report.json");
 
-async function main() {
+function main() {
   fs.rmSync(jsonFile, { force: true });
-  fs.rmSync(reportPath, { recursive: true, force: true });
+  fs.rmSync(legacyHtmlReportPath, { recursive: true, force: true });
   fs.mkdirSync(jsonDir, { recursive: true });
-  fs.mkdirSync(reportPath, { recursive: true });
 
   const cucumber = spawnSync(
     process.execPath,
@@ -29,38 +28,12 @@ async function main() {
     throw cucumber.error;
   }
 
-  if (fs.existsSync(jsonFile)) {
-    const { generate } = await import("multiple-cucumber-html-reporter");
-    await generate({
-      jsonDir,
-      reportPath,
-      pageTitle: "UbiContainer · Reporte Cucumber",
-      reportName: "Pruebas automatizadas UbiContainer",
-      language: "es",
-      displayDuration: true,
-      metadata: {
-        browser: { name: "Chromium" },
-        device: "Jenkins / ejecución local",
-        executionPlatform: "UbiContainer-QA",
-        platform: {
-          name: process.platform,
-          version: process.version,
-        },
-      },
-      customData: {
-        projectName: "UbiContainer",
-        testCycle: "Smoke Cucumber",
-        environment: process.env.JENKINS_URL ? "Jenkins local" : "Ejecución local",
-        ciPipeline: process.env.JOB_NAME || "UbiContainer-QA",
-        buildNumber: process.env.BUILD_NUMBER || "Local",
-      },
-    });
-  }
-
   process.exitCode = cucumber.status ?? 1;
 }
 
-main().catch((error) => {
+try {
+  main();
+} catch (error) {
   console.error(error);
   process.exitCode = 1;
-});
+}

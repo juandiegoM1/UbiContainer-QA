@@ -77,8 +77,9 @@ aplicación y Jenkins no los cuenta como ejecutados.
 
 ## Jenkins y reportes
 
-El pipeline ejecuta los 32 escenarios automatizados y publica el reporte HTML
-generado desde los resultados Cucumber en el enlace **Reporte Cucumber**.
+El pipeline ejecuta los 32 escenarios automatizados. El plugin Jenkins
+**Cucumber Reports** convierte
+`test-results/cucumber/cucumber-report.json` en el reporte HTML de ejecución.
 El informe estático `reports/informe-pruebas.html` resume este catálogo; no es
 un resultado de ejecución. Los resultados de caja blanca se mantienen
 separados hasta que sus pruebas Vitest estén disponibles y ejecutadas junto al

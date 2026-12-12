@@ -59,11 +59,10 @@ npm test
 
 `npm test` runs the 32 Cucumber scenarios tagged `@automated` and creates:
 
-- `test-results/cucumber-html/index.html`
 - `test-results/cucumber/cucumber-report.json`
 
-The generated Cucumber HTML report contains the results of the automated
-black-/gray-box scenarios. The white-box cases are a separate code-level
+The Cucumber Reports Jenkins plugin reads this JSON and creates the HTML
+execution report in Jenkins. The white-box cases are a separate code-level
 catalog; do not treat them as executed until they are run with the dashboard's
 unit test suite.
 
@@ -80,11 +79,13 @@ repository `https://github.com/juandiegoM1/UbiContainer-QA.git`, branch
 
 The Jenkins agent needs Node.js 24 or newer and access to the dashboard and API
 URLs. Keep the local dashboard and backend running on ports 3001 and 8000
-before building. Install the Jenkins HTML Publisher plugin. Each build
-publishes the generated **Reporte Cucumber** and the static **Catálogo de casos
-QA**, and archives `test-results/` as build artifacts.
-The Cucumber report is the execution result; the consolidated catalog is not
-an execution result.
+before building. Jenkins needs the **Cucumber Reports** plugin to process the
+JSON and the **HTML Publisher** plugin for the static case catalog. Each build
+publishes the Cucumber Reports HTML from
+`test-results/cucumber/cucumber-report.json`, publishes **Catálogo de casos
+QA** separately, and archives `test-results/` as build artifacts.
+The Cucumber report is the execution result; the catalog is not an execution
+result.
 
 ## Adding tests
 

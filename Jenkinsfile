@@ -32,14 +32,17 @@ pipeline {
     post {
         always {
             archiveArtifacts allowEmptyArchive: true, artifacts: 'test-results/**/*,reports/informe-pruebas.html,test-cases/**/*'
-            publishHTML(target: [
-                allowMissing: true,
-                alwaysLinkToLastBuild: true,
-                keepAll: true,
-                reportDir: 'test-results/cucumber-html',
-                reportFiles: 'index.html',
-                reportName: 'Reporte Cucumber'
-            ])
+            script {
+                if (!fileExists('test-results/cucumber/cucumber-report.json')) {
+                    error('Cucumber JSON report was not generated; cannot publish Cucumber Reports.')
+                }
+            }
+            cucumber(
+                buildStatus: 'UNSTABLE',
+                reportTitle: 'UbiContainer QA - Cucumber',
+                fileIncludePattern: 'test-results/cucumber/cucumber-report.json',
+                trendsLimit: 10
+            )
             publishHTML(target: [
                 allowMissing: true,
                 alwaysLinkToLastBuild: true,
