@@ -265,7 +265,7 @@
         </article>
         <article>
           <h2>Caja gris</h2>
-          <strong>2 aprobadas</strong>
+          <strong>15 aprobadas</strong>
         </article>
         <article>
           <h2>Caja negra</h2>
@@ -368,21 +368,24 @@
       <section>
         <h2>2. Pruebas de caja gris</h2>
         <p class="section-intro">
-          Verifican el contrato externo de Supabase usando conocimiento limitado
-          del esquema de la aplicación; solo consultan datos.
+          Verifican los contratos externos del backend FastAPI y Supabase usando
+          conocimiento limitado del sistema; las consultas son de solo lectura.
         </p>
         <div class="panel">
-          <h3>Supabase REST · Cucumber</h3>
+          <h3>FastAPI y Supabase REST · Cucumber</h3>
           <p>
-           <span class="status pass">2 aprobadas</span> · reejecutadas con
-           Cucumber el 11/12/2026; ambas son de solo lectura.
+           <span class="status pass">15 aprobadas</span> en ejecuciones locales:
+           13 escenarios FastAPI en esta actualización y dos escenarios
+           Supabase ejecutados previamente.
           </p>
           <p>
-            Se consultó <code>contenedores</code> y se verificó la respuesta,
-            los campos esperados y los rangos válidos de latitud y longitud.
-           También se comprobó que una solicitud anónima a
-           <code>report_messages</code> es denegada (HTTP 401). No se
-           consultaron filas ni se insertaron o actualizaron registros.
+            FastAPI verificó el estado del servicio, la colección de
+            contenedores, los límites geográficos, la autenticación de rutas y
+            el rechazo de datos de registro inválidos (HTTP 422). Supabase
+            verificó la lectura de <code>contenedores</code> y la denegación de
+            acceso anónimo a <code>report_messages</code>. No se insertaron ni
+            actualizaron registros. La suite completa todavía requiere las
+            variables de entorno de web y Supabase para ejecutarse.
           </p>
         </div>
       </section>
@@ -490,9 +493,11 @@
         <div class="panel">
           <h3>Caja gris · contratos, permisos y datos</h3>
           <p>
-            Hay dos escenarios automatizados: lectura de contenedores con
-            validación de coordenadas y denegación de lectura anónima de
-            mensajes. No bastan para cubrir el contrato completo de reportes.
+            Hay 15 escenarios automatizados: 13 contra FastAPI y dos contra
+            Supabase. Cubren lecturas públicas, validaciones de contenedores,
+            rutas protegidas y rechazo de solicitudes sin autenticación o con
+            datos inválidos. Aún no cubren el ciclo completo de reportes y
+            mensajería.
           </p>
           <ul>
             <li>
@@ -518,8 +523,10 @@
           <h3>Caja negra · flujos visibles</h3>
           <p>
             BB-01–BB-07 cubren acceso, validaciones de foto/ubicación, creación,
-            mensajería y estado. El pipeline Cucumber ejecuta actualmente un
-            smoke del formulario web; los casos móviles permanecen manuales.
+            mensajería y estado; BB-08 sigue propuesto. El catálogo también
+            incluye 22 escenarios móviles adicionales (30 instancias manuales
+            en total). El pipeline automatiza el smoke del formulario web; los
+            casos móviles permanecen manuales.
           </p>
           <ul>
             <li>
@@ -544,12 +551,12 @@
         <div class="panel">
           <h3>Qué genera Cucumber</h3>
           <p>
-            Los casos Gherkin BB-01–BB-07 están en
-            <code>features/manual/mobile-report-lifecycle.feature</code> y llevan
-            la etiqueta <code>@manual</code>. No se ejecutan en el pipeline. Los
-            tres escenarios automatizados de API/web generan el reporte Cucumber;
-            Playwright es la herramienta que controla Chromium en el escenario
-            web, no una IA.
+            Los 30 escenarios móviles manuales están en
+            <code>features/manual/</code> y llevan la etiqueta
+            <code>@manual</code>; no se ejecutan en el pipeline. Los 16
+            escenarios automatizados (13 FastAPI, dos Supabase y uno web)
+            generan el reporte Cucumber. Playwright controla Chromium en el
+            escenario web.
           </p>
           <p>
             Las capturas del teléfono deben adjuntarse manualmente cuando se
@@ -564,12 +571,11 @@
         <h2>Estado de Jenkins</h2>
         <div class="panel">
           <p>
-            Jenkins está instalado localmente. El Jenkinsfile ya define la
-            ejecución de los escenarios Cucumber automatizados de API y web y
-            el archivado de reportes. La ejecución local de validación pasó 3
-            escenarios y 14 pasos el 11/12/2026; falta confirmar un build
-            ejecutado desde la interfaz de Jenkins con sus variables de
-            entorno configuradas.
+            El Jenkinsfile del repositorio QA ejecuta los 16 escenarios
+            automatizados y archiva los reportes. En esta actualización, los 13
+            escenarios FastAPI pasaron localmente (44 pasos). Falta ejecutar la
+            suite completa y confirmar un build desde Jenkins con sus variables
+            de entorno configuradas.
           </p>
           <p class="note warning">
             BB-05, BB-06 y BB-07 fueron comprobadas manualmente. No se incluyen

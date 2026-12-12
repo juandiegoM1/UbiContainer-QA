@@ -2,22 +2,26 @@
 
 Independent QA cases and black-box automation for UbiContainer. This repository
 does not include or import the application's source code. Automated Cucumber
-steps interact with the public web interface and read-only Supabase REST API.
+steps interact with the public web interface, FastAPI backend, and read-only
+Supabase REST API.
 
 ## Scope
 
-- Gherkin cases for the manually executed mobile report flow (BB-01–BB-07).
-- Cucumber automation for read-only Supabase REST and web login smoke checks.
+- 30 manual mobile scenario instances: eight report-lifecycle cases (BB-01 to
+  BB-08, with BB-08 proposed) and 22 additional app scenarios.
+- 16 automated Cucumber scenarios: 13 FastAPI checks, two read-only Supabase
+  checks, and one web login smoke check.
 - Chromium screenshots attached to failed web scenarios.
 - A Cucumber HTML report archived by Jenkins.
 
-The current tests do not create or update records. Run them against an approved
-QA/staging environment, not production.
+Automated tests do not create or update records. Manual scenarios tagged
+`@qa-data` may change test data; run those only with dedicated accounts in an
+isolated QA environment, never production.
 
-The mobile scenarios BB-01–BB-07 are documented in
-`features/manual/mobile-report-lifecycle.feature`. They remain manual and are
-excluded from unattended Jenkins execution; Jenkins must not mark them passed
-without a human running them. BB-05–BB-07 modify data and are not automated.
+The mobile cases are documented in `features/manual/` and remain excluded from
+unattended Jenkins execution; Jenkins must not mark them passed without a human
+running them. BB-05–BB-07 and selected additional scenarios modify QA test data
+and are not automated.
 
 ## Requirements
 
@@ -39,6 +43,7 @@ Set the environment variables for the QA/staging environment. For local web test
 ```bash
 export WEB_BASE_URL="http://127.0.0.1:3001"
 export API_BASE_URL="https://your-project.supabase.co"
+export BACKEND_BASE_URL="http://127.0.0.1:8000"
 export SUPABASE_PUBLISHABLE_KEY="sb_publishable_..."
 npm test
 ```
@@ -52,10 +57,17 @@ The existing Playwright Test runner checks remain separately available with
 `npm run test:api` and `npm run test:web`. Do not commit `.env`, passwords,
 tokens, or production data.
 
+The backend scenarios verify the configured FastAPI service without creating
+records: protected writes are attempted without credentials and must return
+401, while invalid registration payloads must be rejected with 422. Set
+`BACKEND_BASE_URL` to the QA backend, for example `http://127.0.0.1:8000`.
+
 ## Jenkins
 
 Create a Pipeline job pointing at this repository and select `Jenkinsfile`.
-Set `WEB_BASE_URL` and `API_BASE_URL` as job/environment variables. Add the
+Set `WEB_BASE_URL`, `API_BASE_URL`, and `BACKEND_BASE_URL` as job/environment
+variables. For local Jenkins, use `http://127.0.0.1:8000` for
+`BACKEND_BASE_URL`. Add the
 Supabase publishable key as a Jenkins Secret Text credential with ID
 `supabase-publishable-key`; the pipeline injects it only while running.
 Never use a `service_role` key or commit credentials to this repository. The
