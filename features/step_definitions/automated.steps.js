@@ -30,6 +30,18 @@ When("consulto la lista de contenedores", async function () {
   this.containers = await this.apiResponse.json();
 });
 
+When("consulto mensajes sin iniciar sesión", async function () {
+  const url = new URL("/rest/v1/report_messages", this.apiBaseUrl);
+  url.search = new URLSearchParams({ select: "id", limit: "1" });
+
+  this.apiResponse = await fetch(url, {
+    headers: {
+      apikey: this.publishableKey,
+      accept: "application/json",
+    },
+  });
+});
+
 Then("la API responde correctamente", function () {
   assert.equal(this.apiResponse.status, 200);
   assert.ok(Array.isArray(this.containers));
@@ -48,6 +60,13 @@ Then(
     }
   }
 );
+
+Then("Supabase deniega el acceso anónimo a los mensajes", function () {
+  assert.ok(
+    [401, 403].includes(this.apiResponse.status),
+    `Se esperaba 401/403 pero se recibió ${this.apiResponse.status}.`
+  );
+});
 
 Given("que el dashboard web está disponible", function () {
   this.webBaseUrl = process.env.WEB_BASE_URL;

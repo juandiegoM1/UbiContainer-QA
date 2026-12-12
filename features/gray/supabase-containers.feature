@@ -10,3 +10,8 @@ Característica: Consulta de contenedores en Supabase
     Cuando consulto la lista de contenedores
     Entonces la API responde correctamente
     Y cada elemento contiene identificador, tipo y coordenadas dentro de rango
+
+  Escenario: Un visitante anónimo no puede consultar mensajes de reportes
+    Dado que están configuradas la URL y la clave publicable del proyecto Supabase
+    Cuando consulto mensajes sin iniciar sesión
+    Entonces Supabase deniega el acceso anónimo a los mensajes

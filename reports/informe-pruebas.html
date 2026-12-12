@@ -265,7 +265,7 @@
         </article>
         <article>
           <h2>Caja gris</h2>
-          <strong>1 aprobada</strong>
+          <strong>2 aprobadas</strong>
         </article>
         <article>
           <h2>Caja negra</h2>
@@ -372,13 +372,17 @@
           del esquema de la aplicación; solo consultan datos.
         </p>
         <div class="panel">
-          <h3>Supabase REST · Playwright</h3>
-          <p>          <span class="status pass">1 aprobada</span> · reejecutada con Cucumber
-          el 11/12/2026; solo lectura.</p>
+          <h3>Supabase REST · Cucumber</h3>
+          <p>
+           <span class="status pass">2 aprobadas</span> · reejecutadas con
+           Cucumber el 11/12/2026; ambas son de solo lectura.
+          </p>
           <p>
             Se consultó <code>contenedores</code> y se verificó la respuesta,
             los campos esperados y los rangos válidos de latitud y longitud.
-            No se insertaron ni actualizaron registros.
+           También se comprobó que una solicitud anónima a
+           <code>report_messages</code> es denegada (HTTP 401). No se
+           consultaron filas ni se insertaron o actualizaron registros.
           </p>
         </div>
       </section>
@@ -486,9 +490,9 @@
         <div class="panel">
           <h3>Caja gris · contratos, permisos y datos</h3>
           <p>
-            Solo hay un escenario automatizado: lectura de la lista de
-            contenedores y validación de coordenadas. No basta para cubrir el
-            contrato de datos de reportes.
+            Hay dos escenarios automatizados: lectura de contenedores con
+            validación de coordenadas y denegación de lectura anónima de
+            mensajes. No bastan para cubrir el contrato completo de reportes.
           </p>
           <ul>
             <li>
@@ -543,7 +547,7 @@
             Los casos Gherkin BB-01–BB-07 están en
             <code>features/manual/mobile-report-lifecycle.feature</code> y llevan
             la etiqueta <code>@manual</code>. No se ejecutan en el pipeline. Los
-            dos escenarios automatizados de API/web generan el reporte Cucumber;
+            tres escenarios automatizados de API/web generan el reporte Cucumber;
             Playwright es la herramienta que controla Chromium en el escenario
             web, no una IA.
           </p>
@@ -562,8 +566,8 @@
           <p>
             Jenkins está instalado localmente. El Jenkinsfile ya define la
             ejecución de los escenarios Cucumber automatizados de API y web y
-            el archivado de reportes. La ejecución local de validación pasó 2
-            escenarios y 11 pasos el 11/12/2026; falta confirmar un build
+            el archivado de reportes. La ejecución local de validación pasó 3
+            escenarios y 14 pasos el 11/12/2026; falta confirmar un build
             ejecutado desde la interfaz de Jenkins con sus variables de
             entorno configuradas.
           </p>
