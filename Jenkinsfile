@@ -31,7 +31,7 @@ pipeline {
 
     post {
         always {
-            archiveArtifacts allowEmptyArchive: true, artifacts: 'test-results/**/*,reports/informe-pruebas.html'
+            archiveArtifacts allowEmptyArchive: true, artifacts: 'test-results/**/*,reports/informe-pruebas.html,test-cases/**/*'
             publishHTML(target: [
                 allowMissing: true,
                 alwaysLinkToLastBuild: true,
@@ -46,7 +46,7 @@ pipeline {
                 keepAll: true,
                 reportDir: 'reports',
                 reportFiles: 'informe-pruebas.html',
-                reportName: 'Informe QA consolidado'
+                reportName: 'Catálogo de casos QA'
             ])
         }
     }

@@ -4,26 +4,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
-    <title>Informe de pruebas | UbiContainer</title>
+    <title>Catálogo de pruebas QA | UbiContainer</title>
     <style>
       :root {
+        color-scheme: light;
         --ink: #1d2924;
         --muted: #58665f;
         --line: #d7dfda;
-        --surface: #ffffff;
+        --surface: #fff;
         --canvas: #f3f6f4;
         --accent: #1d6848;
-        --pass: #17653f;
-        --pass-bg: #e7f4ec;
-        --fail: #9c3434;
-        --fail-bg: #faeaea;
-        --pending: #785913;
-        --pending-bg: #fbf3d9;
+        --automated: #e7f4ec;
+        --manual: #fbf3d9;
+        --separate: #edf0f5;
       }
 
-      * {
-        box-sizing: border-box;
-      }
+      * { box-sizing: border-box; }
 
       body {
         margin: 0;
@@ -33,584 +29,161 @@
         line-height: 1.55;
       }
 
-      header,
-      main,
-      footer {
-        width: min(1080px, calc(100% - 36px));
+      header, main, footer {
+        width: min(1050px, calc(100% - 36px));
         margin-inline: auto;
       }
 
-      header {
-        padding: 44px 0 24px;
-      }
-
+      header { padding: 40px 0 22px; }
       .eyebrow {
         margin: 0 0 8px;
         color: var(--accent);
-        font-size: 0.78rem;
+        font-size: .78rem;
         font-weight: 750;
-        letter-spacing: 0.09em;
+        letter-spacing: .09em;
         text-transform: uppercase;
       }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(1.8rem, 4vw, 2.45rem);
-        line-height: 1.15;
-      }
-
-      .subtitle {
-        max-width: 760px;
-        margin: 12px 0 0;
-        color: var(--muted);
-      }
-
-      .meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px 22px;
-        margin-top: 20px;
-        color: var(--muted);
-        font-size: 0.92rem;
-      }
-
-      main {
-        padding-bottom: 36px;
-      }
+      h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.15; }
+      .subtitle { max-width: 760px; color: var(--muted); }
+      main { padding-bottom: 32px; }
 
       .summary {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 12px;
         margin: 8px 0 30px;
       }
-
-      .summary article {
-        padding: 18px 20px;
+      .summary article, .panel {
         border: 1px solid var(--line);
         border-radius: 12px;
         background: var(--surface);
       }
-
-      .summary h2 {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.9rem;
-        font-weight: 650;
-      }
-
-      .summary strong {
-        display: block;
-        margin-top: 6px;
-        font-size: 1.55rem;
-        line-height: 1.2;
-      }
-
-      section {
-        margin: 26px 0;
-      }
-
-      section > h2 {
-        margin: 0 0 12px;
-        font-size: 1.35rem;
-      }
-
-      .section-intro {
-        margin: -4px 0 14px;
-        color: var(--muted);
-      }
-
-      .panel {
-        padding: 18px 20px;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: var(--surface);
-      }
-
-      .panel + .panel {
-        margin-top: 12px;
-      }
-
-      .panel h3 {
-        margin: 0 0 8px;
-        font-size: 1.05rem;
-      }
-
-      .panel p {
-        margin: 8px 0;
-      }
-
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        background: var(--surface);
-      }
-
-      th,
-      td {
-        padding: 11px 12px;
-        border-bottom: 1px solid var(--line);
-        text-align: left;
-        vertical-align: top;
-      }
-
-      th {
-        color: var(--muted);
-        font-size: 0.82rem;
-        font-weight: 700;
-      }
-
-      tr:last-child td {
-        border-bottom: 0;
-      }
-
-      .status {
+      .summary article { padding: 16px 18px; }
+      .summary h2 { margin: 0; color: var(--muted); font-size: .88rem; font-weight: 650; }
+      .summary strong { display: block; margin-top: 6px; font-size: 1.55rem; }
+      section { margin: 26px 0; }
+      section > h2 { margin: 0 0 10px; font-size: 1.3rem; }
+      .intro { margin: 0 0 12px; color: var(--muted); }
+      .panel { padding: 17px 19px; margin: 10px 0; }
+      .panel h3 { margin: 0 0 8px; font-size: 1rem; }
+      .panel p { margin: 8px 0; }
+      .tag {
         display: inline-block;
         padding: 2px 9px;
         border-radius: 999px;
-        font-size: 0.8rem;
+        font-size: .8rem;
         font-weight: 700;
-        white-space: nowrap;
       }
-
-      .pass {
-        background: var(--pass-bg);
-        color: var(--pass);
-      }
-
-      .fail {
-        background: var(--fail-bg);
-        color: var(--fail);
-      }
-
-      .pending {
-        background: var(--pending-bg);
-        color: var(--pending);
-      }
-
+      .automated { background: var(--automated); color: #17653f; }
+      .manual { background: var(--manual); color: #785913; }
+      .separate { background: var(--separate); color: #4a5568; }
+      ol, ul { margin: 8px 0 0; padding-left: 22px; }
+      li { margin: 4px 0; }
       .note {
-        padding: 14px 16px;
         border-left: 4px solid var(--accent);
         background: #eaf1ed;
+        padding: 13px 15px;
       }
-
-      .note.warning {
-        border-left-color: var(--pending);
-        background: var(--pending-bg);
+      footer { padding: 0 0 24px; color: var(--muted); font-size: .86rem; }
+      @media (max-width: 720px) {
+        .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
-
-      ul {
-        margin: 8px 0 0;
-        padding-left: 21px;
-      }
-
-      footer {
-        padding: 0 0 28px;
-        color: var(--muted);
-        font-size: 0.86rem;
-      }
-
-      @media (max-width: 680px) {
-        .summary {
-          grid-template-columns: 1fr;
-        }
-
-        .table-wrap {
-          overflow-x: auto;
-        }
-
-        table {
-          min-width: 620px;
-        }
-      }
-
-      @media print {
-        body {
-          background: #fff;
-        }
-
-        header,
-        main,
-        footer {
-          width: 100%;
-        }
-
-        .panel,
-        .summary article {
-          break-inside: avoid;
-        }
+      @media (max-width: 440px) {
+        .summary { grid-template-columns: 1fr; }
       }
     </style>
   </head>
   <body>
     <header>
       <p class="eyebrow">Calidad de software · UbiContainer</p>
-      <h1>Informe de pruebas</h1>
+      <h1>Catálogo de pruebas del dashboard</h1>
       <p class="subtitle">
-        Resumen de las ejecuciones de caja blanca, gris y negra de la aplicación
-        móvil, el dashboard y la API de Supabase.
+        Casos clasificados por caja negra, gris y blanca para el dashboard y sus
+        contratos de API. Este catálogo define alcance; no sustituye el reporte
+        de resultados generado por cada ejecución Cucumber.
       </p>
-      <div class="meta">
-        <span><strong>Fecha del informe:</strong> 11 de diciembre de 2026</span>
-        <span><strong>Entorno:</strong> simulador iOS, dashboard local y Supabase</span>
-        <span><strong>Alcance:</strong> pruebas manuales y automatizadas</span>
-      </div>
     </header>
 
     <main>
-      <div class="summary" aria-label="Resumen de resultados">
-        <article>
-          <h2>Caja blanca</h2>
-          <strong>25 aprobadas · 2 fallidas</strong>
-        </article>
-        <article>
-          <h2>Caja gris</h2>
-          <strong>15 aprobadas</strong>
-        </article>
-        <article>
-          <h2>Caja negra</h2>
-          <strong>8 aprobadas</strong>
-        </article>
+      <div class="summary" aria-label="Resumen de casos">
+        <article><h2>Automatizados en Cucumber</h2><strong>32</strong></article>
+        <article><h2>Caja negra · automatizados</h2><strong>16</strong></article>
+        <article><h2>Caja gris · automatizados</h2><strong>16</strong></article>
+        <article><h2>Casos no incluidos en Cucumber</h2><strong>20</strong></article>
       </div>
 
       <section>
-        <h2>1. Pruebas de caja blanca</h2>
-        <p class="section-intro">
-          Pruebas que conocen las unidades y estructuras internas del código.
-        </p>
+        <h2>Caja negra</h2>
+        <p class="intro">Validación desde la interfaz, sin depender de detalles internos.</p>
         <div class="panel">
-          <h3>Dashboard · Vitest</h3>
-          <p><span class="status pass">20 aprobadas</span> en 3 archivos de pruebas.</p>
-          <ul>
-            <li><code>containerCapacity.test.ts</code>: 8 pruebas.</li>
-            <li><code>dumpReportHeatmap.test.ts</code>: 5 pruebas.</li>
-            <li><code>containerSearch.test.ts</code>: 7 pruebas.</li>
-          </ul>
+          <h3><span class="tag automated">16 automatizados</span> Acceso y protección</h3>
+          <p>
+            El reporte Cucumber ejecuta el formulario de acceso, los campos
+            obligatorios, el formato de correo, la protección visual de la
+            contraseña, la recuperación y el redireccionamiento de seis rutas
+            administrativas cuando no hay sesión.
+          </p>
+          <p>Fuente: <code>features/black/dashboard-login.feature</code>.</p>
         </div>
         <div class="panel">
-          <h3>Aplicación móvil · Flutter Test</h3>
+          <h3><span class="tag manual">10 manuales</span> Administración autenticada</h3>
           <p>
-            <span class="status pass">5 aprobadas</span>
-            <span class="status fail">2 fallidas</span>
+            Inicio de sesión, resumen, búsqueda y filtros de contenedores, mapa,
+            filtros de reportes, actualización de estado, conversación,
+            alertas y preferencias.
           </p>
-          <ul>
-            <li>
-              Aprobadas: estados de reportes, persistencia local del estado,
-              validación de campos obligatorios y transición de la pantalla
-              inicial.
-            </li>
-            <li>
-              <code>models_test.dart</code> no compila: usa propiedades de
-              <code>Contenedor</code> que no existen y referencia
-              <code>Config</code> sin importar.
-            </li>
-            <li>
-              <code>widget_test.dart</code> falla porque aún espera el contador
-              de la plantilla Flutter, que la aplicación ya no muestra.
-            </li>
-          </ul>
+          <p>Fuente: <code>features/manual/dashboard-admin.feature</code>.</p>
         </div>
       </section>
 
       <section>
-        <h2>Detalle de las pruebas fallidas</h2>
-        <p class="section-intro">
-          Estos resultados corresponden a problemas en la suite de pruebas.
-          Por sí solos no demuestran un fallo en la aplicación ejecutándose.
-        </p>
+        <h2>Caja gris</h2>
         <div class="panel">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Archivo / prueba</th>
-                  <th>Diagnóstico observado</th>
-                  <th>Impacto</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>test/models_test.dart</code></td>
-                  <td>
-                    No compila. El constructor de <code>Contenedor</code> no
-                    acepta el parámetro nombrado <code>estado</code> (líneas
-                    28 y 46); la clase no expone los getters
-                    <code>estado</code> ni <code>nivelLlenado</code> que espera
-                    el test; además, <code>Config</code> no está definido en
-                    este archivo (líneas 396–401).
-                  </td>
-                  <td>
-                    Ninguna prueba de este archivo llega a ejecutarse. Hay que
-                    actualizar el test para que corresponda al modelo actual.
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <code>test/widget_test.dart</code><br>
-                    Counter increments smoke test
-                  </td>
-                  <td>
-                    En la línea 19 esperaba encontrar el texto
-                    <code>0</code> al iniciar <code>MyApp</code>, pero no
-                    encontró ningún widget con ese texto.
-                  </td>
-                  <td>
-                    Es la prueba de contador de la plantilla Flutter y no
-                    corresponde a la interfaz actual de UbiContainer.
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <h2>2. Pruebas de caja gris</h2>
-        <p class="section-intro">
-          Verifican los contratos externos del backend FastAPI y Supabase usando
-          conocimiento limitado del sistema; las consultas son de solo lectura.
-        </p>
-        <div class="panel">
-          <h3>FastAPI y Supabase REST · Cucumber</h3>
-          <p>
-           <span class="status pass">15 aprobadas</span> en ejecuciones locales:
-           13 escenarios FastAPI en esta actualización y dos escenarios
-           Supabase ejecutados previamente.
-          </p>
-          <p>
-            FastAPI verificó el estado del servicio, la colección de
-            contenedores, los límites geográficos, la autenticación de rutas y
-            el rechazo de datos de registro inválidos (HTTP 422). Supabase
-            verificó la lectura de <code>contenedores</code> y la denegación de
-            acceso anónimo a <code>report_messages</code>. No se insertaron ni
-            actualizaron registros. La suite completa todavía requiere las
-            variables de entorno de web y Supabase para ejecutarse.
-          </p>
-        </div>
-      </section>
-
-      <section>
-        <h2>3. Pruebas de caja negra</h2>
-        <p class="section-intro">
-          Comprueban el comportamiento visible sin depender de la implementación
-          interna.
-        </p>
-        <div class="panel">
-          <h3>Ejecución manual · aplicación y dashboard</h3>
-          <p>
-            <span class="status pass">BB-01 a BB-07 aprobadas</span>
-            · confirmadas por el usuario el 9 de diciembre de 2026.
-          </p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Caso</th>
-                  <th>Comportamiento comprobado</th>
-                  <th>Resultado más reciente</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>BB-01</td>
-                  <td>Acceso ciudadano y administrativo.</td>
-                  <td><span class="status pass">Aprobada</span></td>
-                </tr>
-                <tr>
-                  <td>BB-02</td>
-                  <td>Se impide enviar un reporte sin fotografía.</td>
-                  <td><span class="status pass">Aprobada</span></td>
-                </tr>
-                <tr>
-                  <td>BB-03</td>
-                  <td>Se impide enviar un reporte sin ubicación.</td>
-                  <td><span class="status pass">Aprobada</span></td>
-                </tr>
-                <tr>
-                  <td>BB-04</td>
-                  <td>El reporte nuevo aparece en la app y el dashboard.</td>
-                  <td><span class="status pass">Aprobada</span></td>
-                </tr>
-                <tr>
-                  <td>BB-05</td>
-                  <td>La respuesta administrativa llega al ciudadano.</td>
-                  <td><span class="status pass">Aprobada</span></td>
-                </tr>
-                <tr>
-                  <td>BB-06</td>
-                  <td>El mensaje ciudadano, el orden y el historial persisten.</td>
-                  <td><span class="status pass">Aprobada</span></td>
-                </tr>
-                <tr>
-                  <td>BB-07</td>
-                  <td>El estado En Proceso persiste en ambas interfaces.</td>
-                  <td><span class="status pass">Aprobada</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div class="panel">
-          <h3>Dashboard · Playwright</h3>
-          <p>
-            <span class="status pass">1 aprobada</span> · reejecutada con Cucumber
-            el 11/12/2026; la pantalla carga y valida el correo obligatorio.
-          </p>
-        </div>
-      </section>
-
-      <section>
-        <h2>Cobertura existente y escenarios pendientes</h2>
-        <p class="section-intro">
-          Los casos pendientes son propuestas de cobertura; todavía no se
-          ejecutaron ni forman parte del total aprobado.
-        </p>
-        <div class="panel">
-          <h3>Caja blanca · unidad e integración interna</h3>
-          <p>
-            Los tests actuales cubren búsqueda y capacidad de contenedores,
-            agrupación de reportes, validación de campos y persistencia local
-            del estado. Hace falta corregir los tests incompatibles de
-            <code>models_test.dart</code> y sustituir el smoke test de contador
-            de <code>widget_test.dart</code>.
-          </p>
+          <h3><span class="tag automated">16 automatizados</span> Contratos FastAPI y Supabase</h3>
           <ul>
-            <li>
-              Proponer pruebas de serialización/deserialización para los modelos
-              actuales de reporte y contenedor.
-            </li>
-            <li>
-              Añadir pruebas aisladas de autenticación: registro, inicio de
-              sesión y tratamiento de errores, con Supabase simulado.
-            </li>
-            <li>
-              Cubrir errores de sincronización remota y conservar el estado
-              local cuando la API no está disponible.
-            </li>
+            <li>13 escenarios FastAPI: disponibilidad, JSON, contenedores, límites geográficos, tipos, autorización y validación de registro.</li>
+            <li>3 escenarios Supabase: estructura y coordenadas de contenedores, tipos reconocidos por el dashboard y restricción de lectura anónima de mensajes.</li>
           </ul>
-        </div>
-        <div class="panel">
-          <h3>Caja gris · contratos, permisos y datos</h3>
-          <p>
-            Hay 15 escenarios automatizados: 13 contra FastAPI y dos contra
-            Supabase. Cubren lecturas públicas, validaciones de contenedores,
-            rutas protegidas y rechazo de solicitudes sin autenticación o con
-            datos inválidos. Aún no cubren el ciclo completo de reportes y
-            mensajería.
-          </p>
-          <ul>
-            <li>
-              En un entorno QA, comprobar respuestas de lectura de reportes y
-              mensajes, campos obligatorios y valores de estado permitidos.
-            </li>
-            <li>
-              Validar acceso permitido/denegado según rol y políticas RLS con
-              cuentas de prueba autorizadas.
-            </li>
-            <li>
-              Comprobar respuestas para solicitudes sin autenticación y datos
-              inexistentes, según el contrato esperado.
-            </li>
-          </ul>
-          <p class="note warning">
-            Estos escenarios requieren acordar primero el resultado esperado y
-            usar un proyecto QA; no deben probarse con operaciones de escritura
-            en el proyecto productivo.
-          </p>
-        </div>
-        <div class="panel">
-          <h3>Caja negra · flujos visibles</h3>
-          <p>
-            BB-01–BB-07 cubren acceso, validaciones de foto/ubicación, creación,
-            mensajería y estado; BB-08 sigue propuesto. El catálogo también
-            incluye 22 escenarios móviles adicionales (30 instancias manuales
-            en total). El pipeline automatiza el smoke del formulario web; los
-            casos móviles permanecen manuales.
-          </p>
-          <ul>
-            <li>
-              Prioridad alta: registro de ciudadano nuevo y posterior inicio de
-              sesión. El intento anterior terminó en
-              <code>invalid_credentials</code> y no se validó su causa.
-            </li>
-            <li>
-              Añadir recuperación/cierre de sesión si forman parte del alcance
-              funcional aprobado.
-            </li>
-            <li>
-              Probar errores de carga de foto, pérdida de conexión y doble
-              toque en Enviar, solo en QA y con criterios de resultado definidos.
-            </li>
-            <li>
-              Verificar otros cambios de estado y su reflejo en la app si el
-              producto permite estados adicionales a En Proceso.
-            </li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Qué genera Cucumber</h3>
-          <p>
-            Los 30 escenarios móviles manuales están en
-            <code>features/manual/</code> y llevan la etiqueta
-            <code>@manual</code>; no se ejecutan en el pipeline. Los 16
-            escenarios automatizados (13 FastAPI, dos Supabase y uno web)
-            generan el reporte Cucumber. Playwright controla Chromium en el
-            escenario web. Appium/XCUITest ejecuta aparte un smoke de la
-            pantalla de acceso en iOS Simulator y publica su propia captura.
-          </p>
-          <p>
-            Los demás casos móviles siguen siendo manuales y requieren que el
-            tester adjunte sus capturas. El smoke de Appium no marca esos casos
-            como aprobados.
-          </p>
+          <p>Las pruebas no crean cuentas ni cambian registros.</p>
         </div>
       </section>
 
       <section>
-        <h2>Estado de Jenkins</h2>
+        <h2>Caja blanca</h2>
         <div class="panel">
+          <h3><span class="tag separate">10 documentados</span> Unidades internas del dashboard</h3>
           <p>
-            El Jenkinsfile del repositorio QA está configurado para ejecutar
-            los 16 escenarios Cucumber y un smoke Appium en el simulador iOS, y
-            publicar ambos reportes. En esta actualización, los 13 escenarios
-            FastAPI pasaron localmente (44 pasos). El checkout público actual
-            de la app falla al compilar antes de iniciar Appium, por lo que la
-            captura móvil aún no se ha validado; también falta ejecutar la
-            suite completa en Jenkins con sus variables de entorno configuradas.
+            Incluyen normalización y umbrales de capacidad, generación de
+            alertas, búsqueda, permisos/sesión y reversión de actualizaciones
+            optimistas.
           </p>
-          <p class="note warning">
-            BB-05, BB-06 y BB-07 fueron comprobadas manualmente. No se incluyen
-            como pruebas automatizadas porque envían mensajes o cambian estados.
-            Las dos fallas de caja blanca indicadas arriba siguen pendientes.
+          <p>
+            Estos casos requieren el código fuente y Vitest en
+            <code>web_dashboard</code>. No se ejecutan en el pipeline QA
+            independiente y no deben contarse como aprobados en Jenkins.
           </p>
+          <p>Detalle: <code>test-cases/dashboard-test-cases.md</code>.</p>
         </div>
       </section>
 
       <section>
-        <h2>Notas y límites</h2>
+        <h2>Reporte y límites del pipeline</h2>
         <div class="panel">
-          <ul>
-            <li>
-              Los resultados BB-05 a BB-07 se registran según la confirmación
-              del usuario; no se proporcionó el ID del reporte ni capturas de
-              evidencia.
-            </li>
-            <li>
-              La primera ejecución manual tuvo fallas en BB-05 y BB-07; las
-              reejecuciones locales posteriores se confirmaron aprobadas.
-            </li>
-            <li>
-              Las pruebas automatizadas de caja blanca se ejecutaron fuera de
-              la pipeline actual de Jenkins.
-            </li>
-          </ul>
+          <p>
+            Jenkins ejecuta los 32 escenarios Cucumber con la etiqueta
+            <code>@automated</code>, publica su HTML en el enlace
+            <strong>Reporte Cucumber</strong> y archiva los resultados JSON y
+            las evidencias bajo <code>test-results/</code>.
+          </p>
+          <p class="note">
+            Los casos manuales y de caja blanca se muestran como alcance
+            documentado, no como resultados de ejecución. Las pruebas móviles
+            heredadas permanecen fuera del pipeline actual.
+          </p>
         </div>
       </section>
     </main>
 
-    <footer>
-      UbiContainer QA · Informe estático generado el 9 de diciembre de 2026.
-    </footer>
+    <footer>UbiContainer QA · Catálogo mantenido en el repositorio de pruebas.</footer>
   </body>
 </html>

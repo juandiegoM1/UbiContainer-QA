@@ -109,6 +109,13 @@ Then("el backend responde HTTP {int}", function (statusCode) {
   assert.equal(this.backendResponse.status, statusCode);
 });
 
+Then("la respuesta del backend declara contenido JSON", function () {
+  assert.match(
+    this.backendResponse.headers.get("content-type") ?? "",
+    /application\/json/i
+  );
+});
+
 Then(
   "la respuesta JSON del backend contiene un mensaje no vacío",
   function () {

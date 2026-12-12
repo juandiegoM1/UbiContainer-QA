@@ -11,6 +11,12 @@ Característica: Consulta de contenedores en Supabase
     Entonces la API responde correctamente
     Y cada elemento contiene identificador, tipo y coordenadas dentro de rango
 
+  Escenario: Los contenedores usan tipos reconocidos por el dashboard
+    Dado que están configuradas la URL y la clave publicable del proyecto Supabase
+    Cuando consulto la lista de contenedores
+    Entonces la API responde correctamente
+    Y cada contenedor tiene un tipo reconocido por el dashboard
+
   Escenario: Un visitante anónimo no puede consultar mensajes de reportes
     Dado que están configuradas la URL y la clave publicable del proyecto Supabase
     Cuando consulto mensajes sin iniciar sesión

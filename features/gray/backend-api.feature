@@ -12,6 +12,7 @@ Característica: API del backend UbiContainer
     Cuando consulto el estado del backend
     Entonces el backend responde HTTP 200
     Y la respuesta JSON del backend contiene un mensaje no vacío
+    Y la respuesta del backend declara contenido JSON
 
   Escenario: La lista de contenedores se entrega como JSON
     Cuando consulto la colección de contenedores del backend

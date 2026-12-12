@@ -1,45 +1,53 @@
 # UbiContainer QA automation
 
-Independent QA cases and black-box automation for UbiContainer. This repository
-does not include or import the application's source code. Automated Cucumber
-steps interact with the public web dashboard, FastAPI backend, and read-only
-Supabase REST API. The Jenkins pipeline is focused on dashboard and API testing;
-it does not build or launch the mobile app.
+Independent QA cases and automation for the UbiContainer web dashboard and
+its API contracts. This repository does not include application source code.
+The Jenkins pipeline runs black-box browser scenarios and gray-box FastAPI /
+Supabase checks; it does not build or launch the mobile app.
 
-## Scope
+## Test scope and counts
 
-- 30 manual mobile scenario instances: eight report-lifecycle cases (BB-01 to
-  BB-08, with BB-08 proposed) and 22 additional app scenarios.
-- 16 automated Cucumber scenarios: 13 FastAPI checks, two read-only Supabase
-  checks, and one web login smoke check.
-- Chromium screenshots attached to failed web scenarios.
-- Cucumber reports and artifacts archived by Jenkins.
+- **16 automated black-box scenarios** for login, recovery, browser validation,
+  and unauthenticated access to the dashboard routes.
+- **16 automated gray-box scenarios:** 13 FastAPI checks and three read-only
+  Supabase checks.
+- **10 manual black-box dashboard scenarios** for authenticated administration
+  flows, listed in `features/manual/dashboard-admin.feature`.
+- **10 documented white-box cases** for dashboard source units, listed in
+  `test-cases/dashboard-test-cases.md`. They are not executed by this
+  repository's Jenkins job because the application source is maintained
+  separately.
 
-Automated tests do not create or update records. Manual scenarios tagged
-`@qa-data` may change test data; run those only with dedicated accounts in an
-isolated QA environment, never production.
+The Jenkins job executes the 32 automated Cucumber scenarios tagged
+`@automated`. Mobile manual feature files from earlier work remain in the
+repository for reference, but are outside the current dashboard scope and are
+not executed or reported as passed by Jenkins.
 
-The mobile cases are documented in `features/manual/` and remain excluded from
-unattended Jenkins execution; Jenkins must not mark them passed without a human
-running them. BB-05–BB-07 and selected additional scenarios modify QA test data
-and are not automated.
+## Safety
+
+Automated checks do not create or update records. Manual dashboard cases that
+change report states or send messages must use dedicated QA accounts and
+identified test records in an isolated QA environment, never production.
+Never commit `.env` files, passwords, tokens, or production data. The tests use
+only the Supabase publishable key; never configure a `service_role` key.
 
 ## Requirements
 
 - Node.js 22 or newer.
 - Chromium dependencies on the Jenkins agent.
-- Network access from the test runner to the target web and API URLs.
+- Network access from the test runner to the configured QA web and API URLs.
 
 ## Run locally
 
-Install dependencies and browser once:
+Install dependencies and the browser once:
 
 ```bash
 npm ci
 npx playwright install chromium
 ```
 
-Set the environment variables for the QA/staging environment. For local web testing, the dashboard must already be running at `WEB_BASE_URL`.
+Set the environment variables for an isolated QA/staging environment. The
+dashboard and backend must already be running at their configured URLs.
 
 ```bash
 export WEB_BASE_URL="http://127.0.0.1:3001"
@@ -49,44 +57,43 @@ export SUPABASE_PUBLISHABLE_KEY="sb_publishable_..."
 npm test
 ```
 
-`npm test` runs only Cucumber scenarios tagged `@automated` and creates:
+`npm test` runs the 32 Cucumber scenarios tagged `@automated` and creates:
 
 - `test-results/cucumber-html/index.html`
 - `test-results/cucumber/cucumber-report.json`
 
-The existing Playwright Test runner checks remain separately available with
-`npm run test:api` and `npm run test:web`. Do not commit `.env`, passwords,
-tokens, or production data.
+The generated Cucumber HTML report contains the results of the automated
+black-/gray-box scenarios. The white-box cases are a separate code-level
+catalog; do not treat them as executed until they are run with the dashboard's
+unit test suite.
 
-The backend scenarios verify the configured FastAPI service without creating
-records: protected writes are attempted without credentials and must return
-401, while invalid registration payloads must be rejected with 422. Set
-`BACKEND_BASE_URL` to the QA backend, for example `http://127.0.0.1:8000`.
+Playwright Test checks remain separately available with `npm run test:api` and
+`npm run test:web`.
 
 ## Jenkins
 
-Create a Pipeline job pointing at this repository and select `Jenkinsfile`.
-The pipeline uses local defaults for `WEB_BASE_URL`, `API_BASE_URL`, and
-`BACKEND_BASE_URL`; update those values in `Jenkinsfile` when using a different
-QA environment. Add the
-Supabase publishable key as a Jenkins Secret Text credential with ID
-`supabase-publishable-key`; the pipeline injects it only while running.
-Never use a `service_role` key or commit credentials to this repository. The
-pipeline archives the Cucumber HTML/JSON report and test artifacts under
-`test-results/`. BB-01–BB-07 are Gherkin cases in this repository; their
-manually executed outcomes and the white-/gray-box summary remain in
-`reports/informe-pruebas.html`.
+The `UbiContainer-QA` Pipeline job must use **Pipeline script from SCM**,
+repository `https://github.com/juandiegoM1/UbiContainer-QA.git`, branch
+`*/main`, and script path `Jenkinsfile`. The pipeline reads the URLs from
+`Jenkinsfile` and requires a Jenkins Secret Text credential with ID
+`supabase-publishable-key`.
 
 The Jenkins agent needs Node.js 24 or newer and access to the dashboard and API
-URLs. Keep the local web dashboard and backend running on ports 3001 and 8000,
-respectively, before building. The pipeline archives Cucumber reports and
-artifacts under `test-results/`. Install the Jenkins HTML Publisher plugin to
-expose the Cucumber and consolidated HTML reports as build links.
+URLs. Keep the local dashboard and backend running on ports 3001 and 8000
+before building. Install the Jenkins HTML Publisher plugin. Each build
+publishes the generated **Reporte Cucumber** and the static **Catálogo de casos
+QA**, and archives `test-results/` as build artifacts.
+The Cucumber report is the execution result; the consolidated catalog is not
+an execution result.
 
 ## Adding tests
 
-Add automated Gherkin scenarios under `features/black/` or `features/gray/`
-and step definitions under `features/step_definitions/`. Add human-run mobile
-cases under `features/manual/` with the `@manual` tag. Do not import application
-modules, access the database directly, or intercept app requests when
-validating the deployed environment.
+- Automated black-box dashboard cases go in `features/black/`.
+- Gray-box API contract cases go in `features/gray/`.
+- Manual dashboard cases go in `features/manual/` with `@manual`.
+- White-box cases belong beside the application source and are summarized in
+  `test-cases/dashboard-test-cases.md`; add them to Jenkins only when their
+  source-side test suite is available in the tested revision.
+
+Do not import application modules, use direct database access, or intercept
+application requests when validating the deployed QA environment.
