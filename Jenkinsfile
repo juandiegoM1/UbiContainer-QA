@@ -19,7 +19,7 @@ pipeline {
         stage('Checkout mobile app source') {
             steps {
                 dir('mobile-app') {
-                    git branch: (env.MOBILE_APP_BRANCH ?: 'main'),
+                    git branch: (env.MOBILE_APP_BRANCH ?: 'qa/ios-appium-build-fix'),
                         url: 'https://github.com/juandiegoM1/UbiContainer-.git'
                 }
             }

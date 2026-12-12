@@ -107,7 +107,8 @@ manually executed outcomes and the white-/gray-box summary remain in
 
 The Jenkins agent also needs Node.js 24.15+, Flutter, Xcode, CocoaPods, and the
 iOS Simulator runtime. The pipeline checks out the app repository into
-`mobile-app` (branch `main` by default; override with `MOBILE_APP_BRANCH`),
+`mobile-app` (branch `qa/ios-appium-build-fix` by default; override with
+`MOBILE_APP_BRANCH`),
 builds it for the simulator, and runs the iOS login smoke check. Set
 `FLUTTER_HOME` if Flutter is not at `$HOME/flutter`;
 `IOS_SIMULATOR_DEVICE` defaults to `iPhone 18 Pro` and can be overridden with a
@@ -119,10 +120,11 @@ The iOS build adjusts the pod deployment target only in Jenkins' disposable
 checkout to meet the installed Xcode SDK minimum; it does not change the app
 repository.
 
-The current public app `main` does not compile in the clean iOS build because
-of unresolved app-source references. Until that branch is fixed and pushed,
-the mobile stage will report a build failure and cannot produce a login
-screenshot. Use `MOBILE_APP_BRANCH` to test another published, buildable branch.
+The app's public `main` still has unresolved build references; this QA pipeline
+uses the isolated `qa/ios-appium-build-fix` app branch instead. That branch was
+compiled for the iOS Simulator and passed the Appium login smoke locally. The
+app's `main` remains unchanged; set `MOBILE_APP_BRANCH` to another published,
+buildable branch when needed.
 
 ## Adding tests
 
