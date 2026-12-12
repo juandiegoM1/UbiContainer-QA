@@ -118,6 +118,36 @@
       </div>
 
       <section>
+        <h2>Ubicación de los test cases</h2>
+        <p class="intro">Rutas relativas a la raíz del repositorio <code>UbiContainer-QA</code>.</p>
+        <div class="panel">
+          <h3>Casos Cucumber (.feature)</h3>
+          <ul>
+            <li>Caja negra automatizada: <code>features/black/dashboard-login.feature</code></li>
+            <li>Caja negra manual del dashboard: <code>features/manual/dashboard-admin.feature</code></li>
+            <li>Caja gris del backend: <code>features/gray/backend-api.feature</code></li>
+            <li>Caja gris de Supabase: <code>features/gray/supabase-containers.feature</code></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Definiciones de pasos Cucumber</h3>
+          <ul>
+            <li>Dashboard y Supabase: <code>features/step_definitions/automated.steps.js</code></li>
+            <li>Backend FastAPI: <code>features/step_definitions/backend.steps.js</code></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Casos de caja blanca</h3>
+          <p>
+            Los 10 casos están descritos en
+            <code>test-cases/dashboard-test-cases.md</code>. Ese archivo contiene
+            los casos esperados; las pruebas Vitest deben vivir junto al código
+            fuente del dashboard.
+          </p>
+        </div>
+      </section>
+
+      <section>
         <h2>Caja negra</h2>
         <p class="intro">Validación desde la interfaz, sin depender de detalles internos.</p>
         <div class="panel">
